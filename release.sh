@@ -39,6 +39,8 @@ import sys
 with open(sys.argv[1]) as f:
     metadata = json.load(f)
 metadata["KPlugin"]["Id"] = "com.github.huskydevclub.claude-usage-kde-tracker"
+# v26.3's updater doesn't install the app's icons, so keep the one v26.3 installed
+metadata["KPlugin"]["Icon"] = "claude"
 with open(sys.argv[1], "w") as f:
     json.dump(metadata, f, indent=4, ensure_ascii=False)
 EOF

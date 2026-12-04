@@ -106,6 +106,7 @@ PlasmoidItem {
         onFailed: function (error) {
             isLoading = false
             errorMessage = error
+            notLoggedIn = false
         }
     }
 

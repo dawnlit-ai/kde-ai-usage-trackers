@@ -34,6 +34,7 @@ import os
 import re
 import sys
 import tempfile
+import traceback
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -217,6 +218,11 @@ def run(fetch: Callable[[], dict[str, Any]]) -> None:
         result["error"] = "Connection error"
     except requests.exceptions.RequestException as e:
         result["error"] = f"Request failed: {e}"
+    except Exception as e:  # noqa: BLE001
+        # Most likely a response fetch() doesn't understand: name it in the widget rather
+        # than crash, which shows a cut-off traceback, and keep the traceback on stderr
+        traceback.print_exc()
+        result["error"] = f"Unexpected error: {e!r}"
 
     # On rate limit, serve the cached result flagged so the widget backs off; with no
     # usable cache, fall through and output the error

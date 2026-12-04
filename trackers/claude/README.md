@@ -13,7 +13,7 @@ The Claude tracker in [AI Usage Tracker](../../README.md) shows how much of your
 
 ## Requirements
 
-[Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), signed in with `claude login`. The tracker reads Claude Code's credentials from `~/.claude/.credentials.json` and refreshes the access token there when it expires.
+[Claude Code CLI](https://code.claude.com/docs/en/overview), signed in with `claude auth login`. The tracker reads Claude Code's credentials from `~/.claude/.credentials.json` and refreshes the access token there when it expires.
 
 ## How it works
 

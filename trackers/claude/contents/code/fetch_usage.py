@@ -19,7 +19,7 @@ OAUTH_USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 OAUTH_TOKEN_URL = "https://console.anthropic.com/v1/oauth/token"
 OAUTH_CLIENT_ID = "9d1c250a-e61b-44d9-88ed-5944d1962f5e"
 CREDENTIALS_PATH = os.path.join(os.path.expanduser("~"), ".claude", ".credentials.json")
-SESSION_EXPIRED = "Session expired. Run: claude login"
+SESSION_EXPIRED = "Session expired. Run: claude auth login"
 
 
 def _is_token_expired(oauth: dict) -> bool:
@@ -78,7 +78,10 @@ def _bucket(data: dict, api_key: str, title: str) -> dict[str, Any]:
     item = data.get(api_key)
     bucket: dict[str, Any] = {"title": title, "used": 0.0}
     if isinstance(item, dict):
-        bucket["used"] = num(item.get("utilization"))
+        # utilization is rounded to a whole percent; utilization_precise, when sent, isn't
+        bucket["used"] = num(
+            item.get("utilization_precise"), num(item.get("utilization"))
+        )
         if item.get("resets_at"):
             bucket["resetsAt"] = item["resets_at"]
     return bucket
@@ -93,7 +96,7 @@ def fetch() -> dict[str, Any]:
     token = oauth.get("accessToken")
     if not token:
         raise TrackerError(
-            "No credentials found. Run: claude login", not_logged_in=True
+            "No credentials found. Run: claude auth login", not_logged_in=True
         )
     if _is_token_expired(oauth):
         token = _refresh_token(credentials)
