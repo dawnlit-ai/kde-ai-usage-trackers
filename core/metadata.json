@@ -13,7 +13,7 @@
         ],
         "License": "GPL-3.0",
         "Name": "AI Usage Tracker",
-        "Version": "26.3",
+        "Version": "26.4",
         "Website": "https://github.com/HuskyDevClub/kde-ai-usage-trackers"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
