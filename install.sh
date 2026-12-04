@@ -6,6 +6,9 @@
 set -e
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+# Every tracker's widget ID starts with this
+APP_NAMESPACE="com.github.huskydevclub.kde-ai-usage-trackers"
+DATA_DIR="$HOME/.local/share/kde-ai-usage-trackers"
 ICON_DIR="$HOME/.local/share/icons/hicolor"
 
 # Before the trackers became one app they were separate widgets with their own
@@ -45,7 +48,7 @@ INSTALLED=$(kpackagetool6 --type Plasma/Applet --list 2>/dev/null || true)
 
 REPLACED_LEGACY=false
 for id in "${LEGACY_IDS[@]}"; do
-    if grep -qx "$id" <<< "$INSTALLED"; then
+    if grep -Fqx "$id" <<< "$INSTALLED"; then
         kpackagetool6 --type Plasma/Applet --remove "$id"
         REPLACED_LEGACY=true
     fi
@@ -75,14 +78,20 @@ fi
 for dir in "${LEGACY_DATA_DIRS[@]}"; do
     rm -rf "$HOME/.local/share/$dir"
 done
-rm -f "$LEGACY_ICON"
+rm -f "$ICON_DIR"/256x256/apps/kde-ai-usage-trackers-*.png "$LEGACY_ICON"
 
+CURRENT_IDS=""
+CURRENT_SLUGS=""
 for package in "$STAGE"/*/; do
     package="${package%/}"
     id=$(metadata "$package" KPlugin.Id)
-    name="$(metadata "$package" KPlugin.Name) — $(metadata "$package" X-Tracker-Name)"
+    tracker_name=$(metadata "$package" X-Tracker-Name)
+    name="$(metadata "$package" KPlugin.Name) — $tracker_name"
+    slug=$(printf '%s' "$tracker_name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')
+    CURRENT_IDS+="$id"$'\n'
+    CURRENT_SLUGS+="${slug:-tracker}"$'\n'
 
-    if grep -qx "$id" <<< "$INSTALLED"; then
+    if grep -Fqx "$id" <<< "$INSTALLED"; then
         echo "Upgrading $name..."
         kpackagetool6 --type Plasma/Applet --upgrade "$package"
     else
@@ -96,6 +105,22 @@ for package in "$STAGE"/*/; do
     if [ -n "$icon_file" ]; then
         mkdir -p "$ICON_DIR/256x256/apps"
         cp "$package/$icon_file" "$ICON_DIR/256x256/apps/$(metadata "$package" KPlugin.Icon).png"
+    fi
+done
+
+# Remove any tracker from an earlier version of the app that is no longer in trackers/,
+# along with its cached usage and history
+while read -r id; do
+    if [[ "$id" == "$APP_NAMESPACE".* ]] && ! grep -Fqx "$id" <<< "$CURRENT_IDS"; then
+        echo "Removing $id..."
+        kpackagetool6 --type Plasma/Applet --remove "$id"
+    fi
+done <<< "$INSTALLED"
+for dir in "$DATA_DIR"/*/; do
+    [ -d "$dir" ] || continue
+    dir="${dir%/}"
+    if ! grep -Fqx "$(basename "$dir")" <<< "$CURRENT_SLUGS"; then
+        rm -rf "$dir"
     fi
 done
 
