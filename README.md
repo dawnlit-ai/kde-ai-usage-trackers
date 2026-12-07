@@ -26,7 +26,7 @@ Every tracker has:
 The app needs KDE Plasma 6 and Python 3 with the `requests` module (`pip install requests`), plus the sign-in tool for each tracker you use (see the table above). One command installs the whole app:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/HuskyDevClub/kde-ai-usage-trackers/main/install-remote.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dawnlit-ai/kde-ai-usage-trackers/main/install-remote.sh | bash
 ```
 
 Then right-click your panel, select **Add Widgets**, search for **AI Usage Tracker**, and add a widget for each tracker you use.
@@ -71,7 +71,7 @@ python3 ~/.local/share/plasma/plasmoids/com.github.huskydevclub.kde-ai-usage-tra
 To update manually instead, re-run the install command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/HuskyDevClub/kde-ai-usage-trackers/main/install-remote.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dawnlit-ai/kde-ai-usage-trackers/main/install-remote.sh | bash
 ```
 
 ### How updates work
@@ -81,7 +81,7 @@ Update checks ([check_update.py](core/contents/code/check_update.py)) compare th
 ## Uninstallation
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/HuskyDevClub/kde-ai-usage-trackers/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dawnlit-ai/kde-ai-usage-trackers/main/uninstall.sh | bash
 ```
 
 This removes the whole app: every tracker's widget, the app's data in `~/.local/share/kde-ai-usage-trackers/` (cached usage and daily history), and its icons.
@@ -143,7 +143,7 @@ To try a change, run `./install.sh` and then `plasmawindowed`. The widgets on yo
 
 Contributions are welcome! Whether it's bug reports, feature requests, or pull requests — every bit helps.
 
-- **Report bugs** — Open an [issue](https://github.com/HuskyDevClub/kde-ai-usage-trackers/issues) and mention which tracker it's about
+- **Report bugs** — Open an [issue](https://github.com/dawnlit-ai/kde-ai-usage-trackers/issues) and mention which tracker it's about
 - **Suggest features** — Have an idea for a useful addition, or a service to track? Let us know
 - **Submit pull requests** — Code improvements, UI tweaks, new trackers, and documentation fixes are all appreciated
 - **Share feedback** — Let us know how you use the app and what could be better

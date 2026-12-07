@@ -4,7 +4,7 @@
 # Prints a JSON result on stdout so the QML frontend can parse it.
 set -uo pipefail
 
-REPO="HuskyDevClub/kde-ai-usage-trackers"
+REPO="dawnlit-ai/kde-ai-usage-trackers"
 # Every tracker's widget ID starts with this
 APP_NAMESPACE="com.github.huskydevclub.kde-ai-usage-trackers"
 TAG="${1:-}"

@@ -1,11 +1,11 @@
 #!/bin/bash
-# Usage: curl -fsSL https://raw.githubusercontent.com/HuskyDevClub/kde-ai-usage-trackers/main/install-remote.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/dawnlit-ai/kde-ai-usage-trackers/main/install-remote.sh | bash
 #
 # Downloads the app and installs (or upgrades) it, every tracker included. Any
 # argument is ignored, so older instructions like `bash -s antigravity` still work.
 set -e
 
-REPO="HuskyDevClub/kde-ai-usage-trackers"
+REPO="dawnlit-ai/kde-ai-usage-trackers"
 BRANCH="main"
 URL="https://github.com/$REPO/archive/refs/heads/$BRANCH.tar.gz"
 

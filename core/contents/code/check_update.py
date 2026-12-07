@@ -16,7 +16,7 @@ from tracker_common import (
     response_json,
 )
 
-REPO = "HuskyDevClub/kde-ai-usage-trackers"
+REPO = "dawnlit-ai/kde-ai-usage-trackers"
 LATEST_RELEASE_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
 RELEASES_PAGE_URL = f"https://github.com/{REPO}/releases/latest"
 # One cache for the whole app, so every tracker's widget shares a single daily check

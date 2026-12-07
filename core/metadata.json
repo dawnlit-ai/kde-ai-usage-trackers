@@ -6,7 +6,7 @@
                 "Name": "Wynter Lin"
             }
         ],
-        "BugReportUrl": "https://github.com/HuskyDevClub/kde-ai-usage-trackers/issues",
+        "BugReportUrl": "https://github.com/dawnlit-ai/kde-ai-usage-trackers/issues",
         "Category": "Utilities",
         "FormFactors": [
             "desktop"
@@ -14,7 +14,7 @@
         "License": "GPL-3.0",
         "Name": "AI Usage Tracker",
         "Version": "26.4",
-        "Website": "https://github.com/HuskyDevClub/kde-ai-usage-trackers"
+        "Website": "https://github.com/dawnlit-ai/kde-ai-usage-trackers"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }
