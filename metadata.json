@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Wynter Lin"
+            }
+        ],
+        "BugReportUrl": "https://github.com/HuskyDevClub/kde-ai-usage-trackers/issues",
+        "Category": "Utilities",
+        "FormFactors": [
+            "desktop"
+        ],
+        "License": "GPL-3.0",
+        "Name": "AI Usage Tracker",
+        "Version": "26.4",
+        "Website": "https://github.com/HuskyDevClub/kde-ai-usage-trackers",
+        "Description": "Track your Claude usage limits and quotas",
+        "Icon": "claude",
+        "Id": "com.github.huskydevclub.claude-usage-kde-tracker"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Tracker-Name": "Claude",
+    "X-Tracker-IconFile": "screenshots/preview.png",
+    "X-Tracker-ExtraUsage": true
+}
