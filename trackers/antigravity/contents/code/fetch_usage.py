@@ -23,7 +23,7 @@ from tracker_common import (
     run,
 )
 
-# The host agy uses, which reports separate pools such as Gemini 4 Argon on paid Pro plans
+# The host agy uses
 API_BASE = "https://daily-cloudcode-pa.googleapis.com/v1internal"
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
 OAUTH_CLIENT_ID = (
